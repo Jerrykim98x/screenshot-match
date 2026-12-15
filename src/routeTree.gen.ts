@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CompatibilityRouteImport } from './routes/compatibility'
+import { Route as DailyRouteImport } from './routes/daily'
+import { Route as ReunionRouteImport } from './routes/reunion'
+import { Route as SajuIndexRouteImport } from './routes/saju.index'
+import { Route as SajuInputRouteImport } from './routes/saju.input'
+import { Route as SajuPreviewRouteImport } from './routes/saju.preview'
+import { Route as SajuReportRouteImport } from './routes/saju.report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompatibilityRoute = CompatibilityRouteImport.update({
+  id: '/compatibility',
+  path: '/compatibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DailyRoute = DailyRouteImport.update({
+  id: '/daily',
+  path: '/daily',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReunionRoute = ReunionRouteImport.update({
+  id: '/reunion',
+  path: '/reunion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SajuIndexRoute = SajuIndexRouteImport.update({
+  id: '/saju/',
+  path: '/saju/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SajuInputRoute = SajuInputRouteImport.update({
+  id: '/saju/input',
+  path: '/saju/input',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SajuPreviewRoute = SajuPreviewRouteImport.update({
+  id: '/saju/preview',
+  path: '/saju/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SajuReportRoute = SajuReportRouteImport.update({
+  id: '/saju/report',
+  path: '/saju/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
+  '/compatibility': typeof CompatibilityRoute
+  '/daily': typeof DailyRoute
+  '/reunion': typeof ReunionRoute
+  '/saju/input': typeof SajuInputRoute
+  '/saju/preview': typeof SajuPreviewRoute
+  '/saju/report': typeof SajuReportRoute
+  '/saju/': typeof SajuIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
+  '/compatibility': typeof CompatibilityRoute
+  '/daily': typeof DailyRoute
+  '/reunion': typeof ReunionRoute
+  '/saju/input': typeof SajuInputRoute
+  '/saju/preview': typeof SajuPreviewRoute
+  '/saju/report': typeof SajuReportRoute
+  '/saju': typeof SajuIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkout': typeof CheckoutRoute
+  '/compatibility': typeof CompatibilityRoute
+  '/daily': typeof DailyRoute
+  '/reunion': typeof ReunionRoute
+  '/saju/input': typeof SajuInputRoute
+  '/saju/preview': typeof SajuPreviewRoute
+  '/saju/report': typeof SajuReportRoute
+  '/saju/': typeof SajuIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/checkout'
+    | '/compatibility'
+    | '/daily'
+    | '/reunion'
+    | '/saju/input'
+    | '/saju/preview'
+    | '/saju/report'
+    | '/saju/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/checkout'
+    | '/compatibility'
+    | '/daily'
+    | '/reunion'
+    | '/saju/input'
+    | '/saju/preview'
+    | '/saju/report'
+    | '/saju'
+  id:
+    | '__root__'
+    | '/'
+    | '/checkout'
+    | '/compatibility'
+    | '/daily'
+    | '/reunion'
+    | '/saju/input'
+    | '/saju/preview'
+    | '/saju/report'
+    | '/saju/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckoutRoute: typeof CheckoutRoute
+  CompatibilityRoute: typeof CompatibilityRoute
+  DailyRoute: typeof DailyRoute
+  ReunionRoute: typeof ReunionRoute
+  SajuInputRoute: typeof SajuInputRoute
+  SajuPreviewRoute: typeof SajuPreviewRoute
+  SajuReportRoute: typeof SajuReportRoute
+  SajuIndexRoute: typeof SajuIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compatibility': {
+      id: '/compatibility'
+      path: '/compatibility'
+      fullPath: '/compatibility'
+      preLoaderRoute: typeof CompatibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daily': {
+      id: '/daily'
+      path: '/daily'
+      fullPath: '/daily'
+      preLoaderRoute: typeof DailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reunion': {
+      id: '/reunion'
+      path: '/reunion'
+      fullPath: '/reunion'
+      preLoaderRoute: typeof ReunionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saju/': {
+      id: '/saju/'
+      path: '/saju'
+      fullPath: '/saju/'
+      preLoaderRoute: typeof SajuIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saju/input': {
+      id: '/saju/input'
+      path: '/saju/input'
+      fullPath: '/saju/input'
+      preLoaderRoute: typeof SajuInputRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saju/preview': {
+      id: '/saju/preview'
+      path: '/saju/preview'
+      fullPath: '/saju/preview'
+      preLoaderRoute: typeof SajuPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saju/report': {
+      id: '/saju/report'
+      path: '/saju/report'
+      fullPath: '/saju/report'
+      preLoaderRoute: typeof SajuReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckoutRoute: CheckoutRoute,
+  CompatibilityRoute: CompatibilityRoute,
+  DailyRoute: DailyRoute,
+  ReunionRoute: ReunionRoute,
+  SajuInputRoute: SajuInputRoute,
+  SajuPreviewRoute: SajuPreviewRoute,
+  SajuReportRoute: SajuReportRoute,
+  SajuIndexRoute: SajuIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
