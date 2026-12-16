@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useState } from "react";
 
@@ -13,9 +13,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { BRAND, NAV_ITEMS } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  // Preview, report and checkout all belong to the "나의 사주" flow.
+  const inSajuFlow = pathname.startsWith("/saju") || pathname === "/checkout";
+  const flowActive = (to: string) => (to === "/saju/input" && inSajuFlow ? "bg-secondary text-ink" : "");
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
@@ -27,7 +32,10 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-full px-4 py-2 text-[0.9375rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-ink"
+              className={cn(
+                "rounded-full px-4 py-2 text-[0.9375rem] font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-ink",
+                flowActive(item.to),
+              )}
               activeProps={{ className: "bg-secondary text-ink" }}
             >
               {item.label}
@@ -65,7 +73,7 @@ export function SiteHeader() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl px-4 py-3.5 text-lg font-medium text-foreground"
+                  className={cn("rounded-2xl px-4 py-3.5 text-lg font-medium text-foreground", flowActive(item.to))}
                   activeProps={{ className: "bg-secondary text-ink" }}
                 >
                   {item.label}
